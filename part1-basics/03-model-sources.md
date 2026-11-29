@@ -214,7 +214,7 @@ deepseek-chat @ https://api.deepseek.com
 
 ```ts
 const delta = json.choices?.[0]?.delta;
-// 推理模型先吐思考内容，这里也算作「开始有输出」
+// 推理模型先吐思考内容，这里也算作`「开始有输出」`
 const piece = delta?.content || delta?.reasoning_content || delta?.reasoning || '';
 if (piece && ttft === 0) ttft = performance.now() - started;
 ```
