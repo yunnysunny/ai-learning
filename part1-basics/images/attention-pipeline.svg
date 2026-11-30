@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1032" width="960" height="1032" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif">
+  <defs>
+    <marker id="mG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5B6472"/></marker>
+    <marker id="mL" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9AA3AF"/></marker>
+    <marker id="mB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4C78A8"/></marker>
+    <marker id="mO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#F58518"/></marker>
+    <marker id="mN" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#54A24B"/></marker>
+    <marker id="mR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E45756"/></marker>
+  </defs>
+
+  <rect x="1" y="1" width="958" height="1030" rx="14" fill="#FFFFFF" stroke="#E3E6EA"/>
+
+  <!-- 标题与图例 -->
+  <text x="480" y="42" text-anchor="middle" font-size="20" font-weight="700" fill="#1F2733">从提问到输出：三个 token 在模型里走一遍</text>
+  <rect x="300" y="60" width="16" height="16" rx="4" fill="#3D4451"/>
+  <text x="322" y="73" font-size="13" fill="#5B6472">固定参数（训练得到）</text>
+  <rect x="490" y="60" width="16" height="16" rx="4" fill="#EEF1F5" stroke="#9AA3AF"/>
+  <text x="512" y="73" font-size="13" fill="#5B6472">现场算出的向量</text>
+
+  <!-- 输入 token -->
+  <text x="24" y="125" font-size="14" font-weight="700" fill="#1F2733">输入</text>
+  <rect x="235" y="100" width="110" height="40" rx="8" fill="#4C78A8"/>
+  <rect x="415" y="100" width="110" height="40" rx="8" fill="#F58518"/>
+  <rect x="595" y="100" width="110" height="40" rx="8" fill="#54A24B"/>
+  <g font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">
+    <text x="290" y="126">法国</text>
+    <text x="470" y="126">首都</text>
+    <text x="650" y="126">是</text>
+  </g>
+  <rect x="775" y="100" width="110" height="40" rx="8" fill="#FFFFFF" stroke="#E45756" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="830" y="126" text-anchor="middle" font-size="17" font-weight="700" fill="#E45756">巴黎</text>
+
+  <!-- ① 查表 -->
+  <text x="24" y="186" font-size="14" font-weight="700" fill="#1F2733">① 查表</text>
+  <text x="24" y="204" font-size="12" fill="#5B6472">词义 + 位置</text>
+  <g stroke="#5B6472" stroke-width="2" marker-end="url(#mG)">
+    <path d="M290,142 V167"/><path d="M470,142 V167"/><path d="M650,142 V167"/>
+  </g>
+  <rect x="215" y="170" width="510" height="36" rx="8" fill="#3D4451"/>
+  <text x="470" y="193" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">词向量表 E ＋ 位置表 P</text>
+  <g stroke="#5B6472" stroke-width="2" marker-end="url(#mG)">
+    <path d="M290,208 V231"/><path d="M470,208 V231"/><path d="M650,208 V231"/>
+  </g>
+  <rect x="235" y="234" width="110" height="32" rx="8" fill="#DCE6F2" stroke="#4C78A8"/>
+  <rect x="415" y="234" width="110" height="32" rx="8" fill="#FDE6CC" stroke="#F58518"/>
+  <rect x="595" y="234" width="110" height="32" rx="8" fill="#DDEEDB" stroke="#54A24B"/>
+  <g font-size="13" fill="#1F2733" text-anchor="middle">
+    <text x="290" y="255">初始向量</text><text x="470" y="255">初始向量</text><text x="650" y="255">初始向量</text>
+  </g>
+
+  <!-- 第 1 层（展开） -->
+  <rect x="165" y="290" width="590" height="338" rx="12" fill="#FAFBFC" stroke="#9AA3AF" stroke-width="1.5" stroke-dasharray="7 6"/>
+  <text x="179" y="312" font-size="13" font-weight="700" fill="#5B6472">第 1 层</text>
+  <g stroke="#5B6472" stroke-width="2" marker-end="url(#mG)">
+    <path d="M290,268 V349"/><path d="M470,268 V349"/><path d="M650,268 V349"/>
+  </g>
+
+  <!-- ② 注意力 -->
+  <text x="24" y="416" font-size="14" font-weight="700" fill="#1F2733">② 互相打听</text>
+  <text x="24" y="434" font-size="12" fill="#5B6472">注意力</text>
+  <rect x="220" y="352" width="140" height="26" rx="8" fill="#3D4451"/>
+  <rect x="400" y="352" width="140" height="26" rx="8" fill="#3D4451"/>
+  <rect x="580" y="352" width="140" height="26" rx="8" fill="#3D4451"/>
+  <g font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">
+    <text x="290" y="370">× Wq  Wk  Wv</text><text x="470" y="370">× Wq  Wk  Wv</text><text x="650" y="370">× Wq  Wk  Wv</text>
+  </g>
+
+  <g stroke="#9AA3AF" stroke-width="1.5" fill="none" marker-end="url(#mL)">
+    <path d="M290,380 V463"/>
+    <path d="M310,380 L450,463"/>
+    <path d="M470,380 V463"/>
+  </g>
+  <path d="M330,380 L615,463" stroke="#4C78A8" stroke-width="2.5" fill="none" marker-end="url(#mB)"/>
+  <path d="M490,380 L635,463" stroke="#F58518" stroke-width="2.5" fill="none" marker-end="url(#mO)"/>
+  <path d="M655,380 V463" stroke="#54A24B" stroke-width="2.5" fill="none" marker-end="url(#mN)"/>
+  <g font-size="13" font-weight="700">
+    <text x="498" y="454" fill="#4C78A8">0.5</text>
+    <text x="590" y="424" fill="#F58518">0.4</text>
+    <text x="664" y="426" fill="#54A24B">0.1</text>
+  </g>
+
+  <rect x="220" y="466" width="140" height="26" rx="8" fill="#DCE6F2" stroke="#4C78A8"/>
+  <rect x="400" y="466" width="140" height="26" rx="8" fill="#FDE6CC" stroke="#F58518"/>
+  <rect x="580" y="466" width="140" height="26" rx="8" fill="#DDEEDB" stroke="#54A24B"/>
+  <g font-size="12" fill="#1F2733" text-anchor="middle">
+    <text x="290" y="484">只混合自己的 V</text>
+    <text x="470" y="484">混合前 2 个 V</text>
+    <text x="650" y="484">混合全部 3 个 V</text>
+  </g>
+
+  <!-- ③ 前馈网络 -->
+  <text x="24" y="541" font-size="14" font-weight="700" fill="#1F2733">③ 自己琢磨</text>
+  <text x="24" y="559" font-size="12" fill="#5B6472">知识主要在这里</text>
+  <g stroke="#5B6472" stroke-width="2" marker-end="url(#mG)">
+    <path d="M290,494 V523"/><path d="M470,494 V523"/><path d="M650,494 V523"/>
+  </g>
+  <rect x="220" y="526" width="140" height="36" rx="8" fill="#3D4451"/>
+  <rect x="400" y="526" width="140" height="36" rx="8" fill="#3D4451"/>
+  <rect x="580" y="526" width="140" height="36" rx="8" fill="#3D4451"/>
+  <g font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">
+    <text x="290" y="549">前馈网络 FFN</text><text x="470" y="549">前馈网络 FFN</text><text x="650" y="549">前馈网络 FFN</text>
+  </g>
+
+  <!-- 第 1 层输出 -->
+  <g stroke="#5B6472" stroke-width="2" marker-end="url(#mG)">
+    <path d="M290,564 V585"/><path d="M470,564 V585"/><path d="M650,564 V585"/>
+  </g>
+  <rect x="215" y="588" width="510" height="24" rx="8" fill="#EEF1F5" stroke="#9AA3AF"/>
+  <text x="470" y="605" text-anchor="middle" font-size="12" fill="#1F2733">第 1 层输出：3 个更新后的向量</text>
+
+  <!-- 逐层传递 -->
+  <text x="24" y="676" font-size="14" font-weight="700" fill="#1F2733">逐层传递</text>
+  <g font-size="12" fill="#5B6472">
+    <text x="24" y="694">上一层的输出</text>
+    <text x="24" y="711">就是下一层的输入</text>
+    <text x="24" y="728">共几十层</text>
+  </g>
+  <g stroke="#5B6472" stroke-width="2" marker-end="url(#mG)">
+    <path d="M290,614 V653"/><path d="M470,614 V653"/><path d="M650,614 V653"/>
+  </g>
+  <rect x="165" y="656" width="590" height="34" rx="10" fill="#FAFBFC" stroke="#9AA3AF" stroke-width="1.5" stroke-dasharray="7 6"/>
+  <text x="470" y="678" text-anchor="middle" font-size="13" fill="#1F2733"><tspan font-weight="700" fill="#5B6472">第 2 层</tspan>　步骤相同：先注意力，再前馈网络（参数是另一套）</text>
+  <g stroke="#5B6472" stroke-width="2" stroke-dasharray="2 6" marker-end="url(#mG)">
+    <path d="M290,692 V727"/><path d="M470,692 V727"/><path d="M650,692 V727"/>
+  </g>
+  <rect x="165" y="730" width="590" height="34" rx="10" fill="#FAFBFC" stroke="#9AA3AF" stroke-width="1.5" stroke-dasharray="7 6"/>
+  <text x="470" y="752" text-anchor="middle" font-size="13" fill="#1F2733"><tspan font-weight="700" fill="#5B6472">最后一层</tspan>　步骤相同（参数又是另一套）</text>
+
+  <!-- 最终向量 -->
+  <path d="M650,766 V797" stroke="#5B6472" stroke-width="2" marker-end="url(#mG)"/>
+  <g stroke="#9AA3AF" stroke-width="1.5" marker-end="url(#mL)">
+    <path d="M290,766 V797"/><path d="M470,766 V797"/>
+  </g>
+  <g opacity="0.45">
+    <rect x="235" y="800" width="110" height="32" rx="8" fill="#DCE6F2" stroke="#4C78A8"/>
+    <rect x="415" y="800" width="110" height="32" rx="8" fill="#FDE6CC" stroke="#F58518"/>
+    <text x="290" y="821" text-anchor="middle" font-size="13" fill="#1F2733">最终向量</text>
+    <text x="470" y="821" text-anchor="middle" font-size="13" fill="#1F2733">最终向量</text>
+  </g>
+  <rect x="595" y="800" width="110" height="32" rx="8" fill="#DDEEDB" stroke="#54A24B" stroke-width="2"/>
+  <text x="650" y="821" text-anchor="middle" font-size="13" font-weight="700" fill="#1F2733">最终向量</text>
+  <text x="380" y="856" text-anchor="middle" font-size="12" fill="#5B6472">前两个位置的结果不用于这次预测</text>
+
+  <!-- ④ 猜下一个词 -->
+  <text x="24" y="886" font-size="14" font-weight="700" fill="#1F2733">④ 猜下一个词</text>
+  <text x="24" y="904" font-size="12" fill="#5B6472">只用最后一个位置</text>
+  <path d="M650,834 V877" stroke="#5B6472" stroke-width="2" marker-end="url(#mG)"/>
+  <rect x="545" y="880" width="210" height="34" rx="8" fill="#3D4451"/>
+  <text x="650" y="902" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">× 输出矩阵 U，给每个词打分</text>
+
+  <g font-size="13" fill="#1F2733" text-anchor="end">
+    <text x="600" y="944">巴黎</text>
+    <text x="600" y="966">伦敦</text>
+    <text x="600" y="988">里昂</text>
+  </g>
+  <rect x="608" y="933" width="130" height="14" rx="3" fill="#E45756"/>
+  <rect x="608" y="955" width="9" height="14" rx="3" fill="#9AA3AF"/>
+  <rect x="608" y="977" width="6" height="14" rx="3" fill="#9AA3AF"/>
+  <path d="M744,940 H772" stroke="#E45756" stroke-width="2" marker-end="url(#mR)"/>
+  <rect x="775" y="920" width="110" height="40" rx="8" fill="#E45756"/>
+  <text x="830" y="946" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">巴黎</text>
+
+  <!-- 生成循环 -->
+  <path d="M830,918 V145" stroke="#E45756" stroke-width="2" stroke-dasharray="7 6" fill="none" marker-end="url(#mR)"/>
+  <g font-size="13" fill="#E45756">
+    <text x="842" y="500">把新词</text>
+    <text x="842" y="520">接到句尾，</text>
+    <text x="842" y="540">再算一遍</text>
+  </g>
+
+  <!-- 脚注 -->
+  <text x="24" y="1016" font-size="12" fill="#9AA3AF">注：权重与概率为示意数值；省略了多头注意力和层归一化。</text>
+</svg>
