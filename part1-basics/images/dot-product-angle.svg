@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" width="900" height="320" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif">
+  <defs>
+    <marker id="aB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4C78A8"/></marker>
+    <marker id="aO" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#F58518"/></marker>
+  </defs>
+
+  <rect x="1" y="1" width="898" height="318" rx="14" fill="#FFFFFF" stroke="#E3E6EA"/>
+  <text x="450" y="36" text-anchor="middle" font-size="18" font-weight="700" fill="#1F2733">夹角越小，点积越大：a·b = |a||b|cosθ</text>
+
+  <!-- 三个面板 -->
+  <rect x="20" y="54" width="280" height="246" rx="10" fill="#F6F7F9"/>
+  <rect x="310" y="54" width="280" height="246" rx="10" fill="#F6F7F9"/>
+  <rect x="600" y="54" width="280" height="246" rx="10" fill="#F6F7F9"/>
+  <g font-size="15" font-weight="700" fill="#1F2733" text-anchor="middle">
+    <text x="160" y="82">方向接近</text>
+    <text x="450" y="82">互相垂直</text>
+    <text x="740" y="82">方向相反</text>
+  </g>
+
+  <!-- 面板 1：30° -->
+  <path d="M124,210 A34,34 0 0 0 119.4,193" fill="none" stroke="#5B6472" stroke-width="1.5"/>
+  <text x="132" y="203" font-size="13" fill="#5B6472">θ = 30°</text>
+  <path d="M90,210 H198" stroke="#4C78A8" stroke-width="3" marker-end="url(#aB)"/>
+  <path d="M90,210 L183.6,156" stroke="#F58518" stroke-width="3" marker-end="url(#aO)"/>
+  <circle cx="90" cy="210" r="3.5" fill="#1F2733"/>
+  <text x="206" y="215" font-size="15" font-weight="700" fill="#4C78A8">a</text>
+  <text x="190" y="150" font-size="15" font-weight="700" fill="#F58518">b</text>
+
+  <!-- 面板 2：90° -->
+  <path d="M398,210 V192 H380" fill="none" stroke="#5B6472" stroke-width="1.5"/>
+  <text x="406" y="186" font-size="13" fill="#5B6472">θ = 90°</text>
+  <path d="M380,210 H488" stroke="#4C78A8" stroke-width="3" marker-end="url(#aB)"/>
+  <path d="M380,210 V102" stroke="#F58518" stroke-width="3" marker-end="url(#aO)"/>
+  <circle cx="380" cy="210" r="3.5" fill="#1F2733"/>
+  <text x="496" y="215" font-size="15" font-weight="700" fill="#4C78A8">a</text>
+  <text x="362" y="110" font-size="15" font-weight="700" fill="#F58518">b</text>
+
+  <!-- 面板 3：150° -->
+  <path d="M774,210 A34,34 0 0 0 710.6,193" fill="none" stroke="#5B6472" stroke-width="1.5"/>
+  <text x="742" y="166" text-anchor="middle" font-size="13" fill="#5B6472">θ = 150°</text>
+  <path d="M740,210 H848" stroke="#4C78A8" stroke-width="3" marker-end="url(#aB)"/>
+  <path d="M740,210 L646.4,156" stroke="#F58518" stroke-width="3" marker-end="url(#aO)"/>
+  <circle cx="740" cy="210" r="3.5" fill="#1F2733"/>
+  <text x="856" y="215" font-size="15" font-weight="700" fill="#4C78A8">a</text>
+  <text x="630" y="150" font-size="15" font-weight="700" fill="#F58518">b</text>
+
+  <!-- 结论 -->
+  <g font-size="14" fill="#5B6472" text-anchor="middle">
+    <text x="160" y="252">cosθ ≈ 0.87</text>
+    <text x="450" y="252">cosθ = 0</text>
+    <text x="740" y="252">cosθ ≈ −0.87</text>
+  </g>
+  <g font-size="15" font-weight="700" text-anchor="middle">
+    <text x="160" y="278" fill="#54A24B">点积大，是正数</text>
+    <text x="450" y="278" fill="#5B6472">点积为 0</text>
+    <text x="740" y="278" fill="#E45756">点积是负数</text>
+  </g>
+</svg>
