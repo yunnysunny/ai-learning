@@ -1,0 +1,226 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1284" width="960" height="1284" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif">
+  <defs>
+    <marker id="mG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5B6472"/></marker>
+    <marker id="mL" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9AA3AF"/></marker>
+    <marker id="mR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E45756"/></marker>
+    <pattern id="cells" x="132" y="1098" width="15" height="14" patternUnits="userSpaceOnUse">
+      <rect width="15" height="14" fill="#FFFFFF" stroke="#D5DBE3"/>
+    </pattern>
+  </defs>
+  <style>
+    .param { fill: #FFFFFF; stroke: #1F2733; stroke-width: 3; }
+    .calc  { fill: #FFFFFF; stroke: #1F2733; stroke-width: 1.4; stroke-dasharray: 5 4; }
+    .calcline { fill: none; stroke: #1F2733; stroke-width: 1.4; stroke-dasharray: 5 4; }
+    .code tspan[font-weight="700"] { stroke: #1F2733; stroke-width: 0.6; }
+    .div   { stroke: #C5CBD3; stroke-width: 1; }
+    .ptext { font-size: 13px; font-weight: 700; fill: #1F2733; text-anchor: middle; }
+    .name  { font-size: 15px; font-weight: 700; fill: #1F2733; text-anchor: end; }
+    .note  { font-size: 12px; fill: #5B6472; }
+  </style>
+
+  <rect x="1" y="1" width="958" height="1282" rx="14" fill="#FFFFFF" stroke="#E3E6EA"/>
+
+  <text x="480" y="36" text-anchor="middle" font-size="20" font-weight="700" fill="#1F2733">From question to output: the matrix operations for three tokens</text>
+  <rect x="60" y="52" width="46" height="22" rx="5" class="param"/>
+  <text x="116" y="68" font-size="13" fill="#1F2733"><tspan font-weight="700">Thick solid</tspan> = fixed parameters (from training)</text>
+  <rect x="470" y="52" width="46" height="22" rx="5" class="calc"/>
+  <text x="526" y="68" font-size="13" fill="#1F2733"><tspan font-weight="700">Dashed</tspan> = matrices computed on the fly (one row per token)</text>
+
+  <rect x="592" y="88" width="352" height="1162" rx="10" fill="#F6F7F9" stroke="#E3E6EA"/>
+  <text x="606" y="112" font-size="13" font-weight="700" fill="#5B6472">Pseudocode (bold = fixed parameters)</text>
+  <g class="code" font-family="Consolas,'Cascadia Mono','Courier New',monospace" font-size="13" fill="#1F2733">
+    <text x="606" y="172">X = <tspan font-weight="700">E</tspan>[tokenIds] + <tspan font-weight="700">P</tspan>[0..2]</text>
+    <text x="606" y="296">for L in layers:</text>
+    <text x="624" y="344">Q = X × <tspan font-weight="700">L.Wq</tspan></text>
+    <text x="624" y="361">K = X × <tspan font-weight="700">L.Wk</tspan></text>
+    <text x="624" y="378">V = X × <tspan font-weight="700">L.Wv</tspan></text>
+    <text x="624" y="480">scores = Q × Kᵀ / sqrt(d)</text>
+    <text x="624" y="497">scores = scores + mask</text>
+    <text x="624" y="598">weights = softmax(scores)</text>
+    <text x="624" y="688">A = weights × V</text>
+    <text x="624" y="727">X = X + A</text>
+    <text x="624" y="769">H = relu(X × <tspan font-weight="700">L.W1</tspan>)</text>
+    <text x="624" y="786">X = X + H × <tspan font-weight="700">L.W2</tspan></text>
+    <text x="624" y="940" fill="#9AA3AF">// next layer repeats these steps</text>
+    <text x="606" y="1022">last = X[2]</text>
+    <text x="606" y="1066">logits = last × <tspan font-weight="700">U</tspan></text>
+    <text x="606" y="1166">probs = softmax(logits / temperature)</text>
+    <text x="606" y="1204">nextId = sample(probs)</text>
+    <text x="606" y="1221">nextToken = vocab[nextId]</text>
+  </g>
+
+  <rect x="110" y="90" width="84" height="36" rx="8" fill="#E3E7EC"/>
+  <rect x="210" y="90" width="84" height="36" rx="8" fill="#E3E7EC"/>
+  <rect x="310" y="90" width="84" height="36" rx="8" fill="#E3E7EC"/>
+  <g font-size="16" font-weight="700" fill="#1F2733" text-anchor="middle">
+    <text x="152" y="114">France</text><text x="252" y="114">capital</text><text x="352" y="114">is</text>
+  </g>
+  <rect x="410" y="90" width="84" height="36" rx="8" fill="#FFFFFF" stroke="#E45756" stroke-width="1.5" stroke-dasharray="2 4"/>
+  <text x="452" y="114" text-anchor="middle" font-size="16" font-weight="700" fill="#E45756">Paris</text>
+
+  <g stroke="#5B6472" stroke-width="2" marker-end="url(#mG)">
+    <path d="M152,128 V148"/><path d="M252,128 V148"/><path d="M352,128 V148"/>
+  </g>
+  <rect x="110" y="152" width="284" height="30" rx="6" class="param"/>
+  <text x="252" y="172" class="ptext">Lookup: embeddings E + positions P</text>
+  <path d="M252,185 V204" stroke="#5B6472" stroke-width="2" marker-end="url(#mG)"/>
+
+  <rect x="177" y="208" width="150" height="48" rx="4" class="calc"/>
+  <path d="M178,224 H326 M178,240 H326" class="div"/>
+  <g font-size="10" fill="#5B6472" text-anchor="middle">
+    <text x="252" y="219.5">France</text><text x="252" y="235.5">capital</text><text x="252" y="251.5">is</text>
+  </g>
+  <text x="166" y="238" class="name" font-size="16">X</text>
+  <text x="336" y="236" class="note">3 rows × d cols, one row per token</text>
+
+  <rect x="40" y="276" width="516" height="628" rx="12" fill="#F6F7F9" stroke="#E3E6EA"/>
+  <text x="54" y="298" font-size="13" font-weight="700" fill="#5B6472">Layer 1 (expanded)</text>
+
+  <path d="M252,258 V318" stroke="#5B6472" stroke-width="2" fill="none"/>
+  <path d="M112,318 H392" stroke="#5B6472" stroke-width="2" fill="none"/>
+  <g stroke="#5B6472" stroke-width="2" marker-end="url(#mG)">
+    <path d="M112,318 V332"/><path d="M252,318 V332"/><path d="M392,318 V332"/>
+  </g>
+  <path d="M252,302 H520 V722 H266" stroke="#9AA3AF" stroke-width="1.6" fill="none" marker-end="url(#mL)"/>
+  <text x="300" y="295" class="note">original X bypasses, added back later</text>
+
+  <rect x="62" y="336" width="100" height="24" rx="6" class="param"/>
+  <rect x="202" y="336" width="100" height="24" rx="6" class="param"/>
+  <rect x="342" y="336" width="100" height="24" rx="6" class="param"/>
+  <text x="112" y="353" class="ptext">× L.Wq</text>
+  <text x="252" y="353" class="ptext">× L.Wk</text>
+  <text x="392" y="353" class="ptext">× L.Wv</text>
+  <g stroke="#5B6472" stroke-width="2" marker-end="url(#mG)">
+    <path d="M112,363 V378"/><path d="M252,363 V378"/><path d="M392,363 V378"/>
+  </g>
+
+  <rect x="62" y="382" width="100" height="36" rx="4" class="calc"/>
+  <path d="M63,394 H161 M63,406 H161" class="div"/>
+  <rect x="202" y="382" width="100" height="36" rx="4" class="calc"/>
+  <path d="M203,394 H301 M203,406 H301" class="div"/>
+  <rect x="342" y="382" width="100" height="36" rx="4" class="calc"/>
+  <path d="M343,394 H441 M343,406 H441" class="div"/>
+  <text x="56" y="405" class="name">Q</text>
+  <text x="196" y="405" class="name">K</text>
+  <text x="336" y="405" class="name">V</text>
+
+  <g stroke="#5B6472" stroke-width="2" marker-end="url(#mG)">
+    <path d="M112,420 L166,445"/><path d="M252,420 L198,445"/>
+  </g>
+  <g>
+    <rect x="143" y="448" width="26" height="26" fill="#DDE2E8"/>
+    <rect x="143" y="474" width="52" height="26" fill="#DDE2E8"/>
+    <rect x="143" y="500" width="78" height="26" fill="#DDE2E8"/>
+  </g>
+  <path d="M169,449 V525 M195,449 V525 M144,474 H220 M144,500 H220" class="div"/>
+  <rect x="143" y="448" width="78" height="78" rx="3" class="calcline"/>
+  <g font-size="11" fill="#9AA3AF" text-anchor="middle">
+    <text x="182" y="465">−∞</text><text x="208" y="465">−∞</text><text x="208" y="491">−∞</text>
+  </g>
+  <text x="135" y="486" class="name" font-size="14">scores</text>
+  <text x="135" y="502" text-anchor="end" font-size="11" fill="#5B6472">mask added</text>
+  <text x="230" y="480" class="note">3×3 score table</text>
+  <text x="230" y="497" class="note">upper right: no peeking</text>
+  <text x="230" y="513" class="note">at later words</text>
+
+  <path d="M182,529 V550" stroke="#5B6472" stroke-width="2" marker-end="url(#mG)"/>
+  <text x="192" y="544" class="note">softmax</text>
+  <g>
+    <rect x="143" y="554" width="26" height="26" fill="#9AA3AF"/>
+    <rect x="143" y="580" width="26" height="26" fill="#BCC3CD"/>
+    <rect x="169" y="580" width="26" height="26" fill="#CFD5DD"/>
+    <rect x="143" y="606" width="26" height="26" fill="#C5CBD3"/>
+    <rect x="169" y="606" width="26" height="26" fill="#CFD5DD"/>
+    <rect x="195" y="606" width="26" height="26" fill="#ECEFF3"/>
+  </g>
+  <path d="M169,555 V631 M195,555 V631 M144,580 H220 M144,606 H220" class="div"/>
+  <rect x="143" y="554" width="78" height="78" rx="3" class="calcline"/>
+  <g font-size="11" fill="#1F2733" text-anchor="middle">
+    <text x="156" y="571">1</text>
+    <text x="156" y="597">0.6</text><text x="182" y="597">0.4</text>
+    <text x="156" y="623">0.5</text><text x="182" y="623">0.4</text><text x="208" y="623">0.1</text>
+  </g>
+  <g font-size="11" fill="#9AA3AF" text-anchor="middle">
+    <text x="182" y="571">0</text><text x="208" y="571">0</text><text x="208" y="597">0</text>
+  </g>
+  <text x="135" y="592" class="name" font-size="14">weights</text>
+  <text x="135" y="608" text-anchor="end" font-size="11" fill="#5B6472">rows sum to 1</text>
+  <text x="230" y="623" font-size="11" fill="#5B6472">weights that “is” assigns</text>
+
+  <g stroke="#5B6472" stroke-width="2" fill="none" marker-end="url(#mG)">
+    <path d="M182,635 L236,662"/>
+    <path d="M392,420 V636 L270,662"/>
+  </g>
+  <rect x="202" y="666" width="100" height="36" rx="4" class="calc"/>
+  <path d="M203,678 H301 M203,690 H301" class="div"/>
+  <text x="196" y="689" class="name">A</text>
+  <text x="312" y="688" class="note">V mixed by the weights</text>
+
+  <path d="M252,704 V711" stroke="#5B6472" stroke-width="2"/>
+  <circle cx="252" cy="722" r="11" fill="#FFFFFF" stroke="#5B6472" stroke-width="1.6"/>
+  <text x="252" y="727" text-anchor="middle" font-size="16" font-weight="700" fill="#1F2733">+</text>
+
+  <path d="M252,733 V752" stroke="#5B6472" stroke-width="2" marker-end="url(#mG)"/>
+  <path d="M252,743 H80 V808 H238" stroke="#9AA3AF" stroke-width="1.6" fill="none" marker-end="url(#mL)"/>
+  <rect x="122" y="756" width="260" height="30" rx="6" class="param"/>
+  <text x="252" y="776" class="ptext">FFN: × L.W1 → relu → × L.W2</text>
+  <path d="M252,789 V797" stroke="#5B6472" stroke-width="2"/>
+  <circle cx="252" cy="808" r="11" fill="#FFFFFF" stroke="#5B6472" stroke-width="1.6"/>
+  <text x="252" y="813" text-anchor="middle" font-size="16" font-weight="700" fill="#1F2733">+</text>
+
+  <path d="M252,819 V838" stroke="#5B6472" stroke-width="2" marker-end="url(#mG)"/>
+  <rect x="177" y="842" width="150" height="48" rx="4" class="calc"/>
+  <path d="M178,858 H326 M178,874 H326" class="div"/>
+  <text x="166" y="872" class="name" font-size="16">X</text>
+  <text x="336" y="870" class="note">layer output = next layer's input</text>
+
+  <path d="M252,892 V916" stroke="#5B6472" stroke-width="2" marker-end="url(#mG)"/>
+  <rect x="40" y="920" width="516" height="30" rx="10" fill="#F6F7F9" stroke="#E3E6EA"/>
+  <text x="298" y="940" text-anchor="middle" font-size="13" fill="#1F2733"><tspan font-weight="700" fill="#5B6472">Remaining layers</tspan>  same steps, a different set of parameters</text>
+  <path d="M252,952 V974" stroke="#5B6472" stroke-width="2" stroke-dasharray="2 6" marker-end="url(#mG)"/>
+
+  <rect x="177" y="1010" width="150" height="16" fill="#C5CBD3"/>
+  <rect x="177" y="978" width="150" height="48" rx="4" class="calcline"/>
+  <path d="M178,994 H326 M178,1010 H326" class="div"/>
+  <text x="252" y="1022" text-anchor="middle" font-size="10" font-weight="700" fill="#1F2733">last</text>
+  <text x="166" y="1008" class="name" font-size="16">X</text>
+  <text x="336" y="1000" class="note">final vectors after all layers</text>
+  <text x="336" y="1022" font-size="12" font-weight="700" fill="#1F2733">take only the last row</text>
+
+  <path d="M252,1028 V1044" stroke="#5B6472" stroke-width="2" marker-end="url(#mG)"/>
+  <rect x="202" y="1048" width="100" height="26" rx="6" class="param"/>
+  <text x="252" y="1066" class="ptext">× U</text>
+  <path d="M252,1077 V1094" stroke="#5B6472" stroke-width="2" marker-end="url(#mG)"/>
+  <rect x="132" y="1098" width="240" height="14" fill="url(#cells)"/>
+  <g>
+    <rect x="162" y="1098" width="15" height="14" fill="#D5DBE3"/>
+    <rect x="192" y="1098" width="15" height="14" fill="#BCC3CD"/>
+    <rect x="267" y="1098" width="15" height="14" fill="#5B6472"/>
+    <rect x="327" y="1098" width="15" height="14" fill="#C5CBD3"/>
+  </g>
+  <rect x="132" y="1098" width="240" height="14" class="calcline"/>
+  <text x="124" y="1110" class="name" font-size="14">logits</text>
+  <text x="380" y="1110" class="note">one score per vocab token</text>
+
+  <path d="M252,1115 V1150" stroke="#5B6472" stroke-width="2" marker-end="url(#mG)"/>
+  <text x="262" y="1137" class="note">softmax (divide by temperature)</text>
+  <rect x="132" y="1154" width="240" height="14" fill="url(#cells)"/>
+  <g>
+    <rect x="192" y="1154" width="15" height="14" fill="#E3E7EC"/>
+    <rect x="267" y="1154" width="15" height="14" fill="#E45756"/>
+    <rect x="327" y="1154" width="15" height="14" fill="#ECEFF3"/>
+  </g>
+  <rect x="132" y="1154" width="240" height="14" class="calcline"/>
+  <text x="124" y="1166" class="name" font-size="14">probs</text>
+  <text x="380" y="1166" class="note">probabilities, summing to 1</text>
+
+  <path d="M252,1171 V1196" stroke="#5B6472" stroke-width="2" marker-end="url(#mG)"/>
+  <text x="262" y="1188" class="note">sample an ID, look it up in the vocabulary</text>
+  <rect x="202" y="1200" width="100" height="36" rx="8" fill="#E45756"/>
+  <text x="252" y="1224" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">Paris</text>
+
+  <path d="M304,1218 H574 V108 H497" stroke="#E45756" stroke-width="1.6" stroke-dasharray="2 4" fill="none" marker-end="url(#mR)"/>
+  <text x="318" y="1236" font-size="12" fill="#E45756">append it, then run the whole thing again</text>
+
+  <text x="24" y="1270" font-size="12" fill="#9AA3AF">Note: values are illustrative; multi-head attention and layer norm are omitted. The mask is a fixed table, not a learned parameter.</text>
+</svg>

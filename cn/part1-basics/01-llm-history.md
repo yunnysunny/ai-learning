@@ -207,10 +207,10 @@ timeline
 
 ## 延伸阅读
 
-- Vaswani et al., *Attention Is All You Need*, 2017.
-- Jay Alammar, *The Illustrated Transformer*，经典的图解入门。
-- Kaplan et al., *Scaling Laws for Neural Language Models*, 2020.
-- Brown et al., *Language Models are Few-Shot Learners*（GPT-3 论文）, 2020.
-- Wei et al., *Chain-of-Thought Prompting Elicits Reasoning in Large Language Models*, 2022.
-- Ouyang et al., *Training language models to follow instructions with human feedback*（InstructGPT 论文）, 2022.
-- DeepSeek-AI, *DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning*, 2025.
+- Vaswani et al., [*Attention Is All You Need*](https://arxiv.org/abs/1706.03762), 2017.
+- Jay Alammar, [*The Illustrated Transformer*](https://jalammar.github.io/illustrated-transformer/)，经典的图解入门。
+- Kaplan et al., [*Scaling Laws for Neural Language Models*](https://arxiv.org/abs/2001.08361), 2020.
+- Brown et al., [*Language Models are Few-Shot Learners*](https://arxiv.org/abs/2005.14165)（GPT-3 论文）, 2020.
+- Wei et al., [*Chain-of-Thought Prompting Elicits Reasoning in Large Language Models*](https://arxiv.org/abs/2201.11903), 2022.
+- Ouyang et al., [*Training language models to follow instructions with human feedback*](https://arxiv.org/abs/2203.02155)（InstructGPT 论文）, 2022.
+- DeepSeek-AI, [*DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning*](https://arxiv.org/abs/2501.12948), 2025.

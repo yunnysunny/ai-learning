@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 766" width="1800" height="766" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif">
+  <defs>
+    <pattern id="dots" width="36" height="36" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#2A3442"/></pattern>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E45756"/></marker>
+  </defs>
+  <rect width="1800" height="766" fill="#141B24"/>
+  <rect width="1800" height="766" fill="url(#dots)"/>
+
+  <!-- 左侧文字 -->
+  <rect x="110" y="150" width="72" height="8" fill="#E45756"/>
+  <text x="110" y="216" font-size="34" fill="#9AA3AF" letter-spacing="6">AI 研究所 · 01</text>
+  <text x="106" y="356" font-size="70" font-weight="700" fill="#FFFFFF">从 Transformer 到 ChatGPT</text>
+  <text x="106" y="460" font-size="70" font-weight="700" fill="#FFFFFF">大模型简史</text>
+  <text x="110" y="560" font-size="32" fill="#9AA3AF">向量、矩阵与自注意力：一句话是怎样被算出来的</text>
+
+  <!-- 右侧图形：三个 token 互相打听，算出下一个词 -->
+  <g fill="none" stroke="#5B6472" stroke-width="3">
+    <path d="M1250,255 C1180,300 1180,340 1250,385"/>
+    <path d="M1250,385 C1180,430 1180,470 1250,515"/>
+    <path d="M1250,245 C1130,320 1130,450 1250,525"/>
+  </g>
+  <g fill="#141B24" stroke="#FFFFFF" stroke-width="3">
+    <rect x="1250" y="210" width="170" height="80" rx="12"/>
+    <rect x="1250" y="340" width="170" height="80" rx="12"/>
+    <rect x="1250" y="470" width="170" height="80" rx="12"/>
+  </g>
+  <g font-size="38" font-weight="700" fill="#FFFFFF" text-anchor="middle">
+    <text x="1335" y="264">法国</text><text x="1335" y="394">首都</text><text x="1335" y="524">是</text>
+  </g>
+  <g fill="none" stroke="#E45756" stroke-width="3" stroke-dasharray="8 7">
+    <path d="M1422,250 L1530,362"/>
+    <path d="M1422,380 H1530"/>
+  </g>
+  <path d="M1422,510 L1524,398" fill="none" stroke="#E45756" stroke-width="4" marker-end="url(#ar)"/>
+  <rect x="1534" y="336" width="170" height="88" rx="12" fill="#E45756"/>
+  <text x="1619" y="394" font-size="40" font-weight="700" fill="#FFFFFF" text-anchor="middle">巴黎</text>
+  <text x="1619" y="462" font-size="24" fill="#9AA3AF" text-anchor="middle">下一个词</text>
+</svg>

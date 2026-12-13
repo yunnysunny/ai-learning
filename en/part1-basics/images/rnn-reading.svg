@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 490" width="1020" height="490" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5B6472"/>
+    </marker>
+    <marker id="arrLight" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9AA3AF"/>
+    </marker>
+    <clipPath id="c1"><rect x="256" y="182" width="76" height="96" rx="10"/></clipPath>
+    <clipPath id="c2"><rect x="472" y="182" width="76" height="96" rx="10"/></clipPath>
+    <clipPath id="c3"><rect x="688" y="182" width="76" height="96" rx="10"/></clipPath>
+    <clipPath id="c4"><rect x="904" y="182" width="76" height="96" rx="10"/></clipPath>
+  </defs>
+
+  <rect x="1" y="1" width="1018" height="488" rx="14" fill="#FFFFFF" stroke="#E3E6EA"/>
+
+  <text x="510" y="46" text-anchor="middle" font-size="20" font-weight="700" fill="#1F2733">How an RNN works: read word by word, updating the memory after each word</text>
+
+  <text x="510" y="112" text-anchor="middle" font-size="14" fill="#5B6472">The same network, reused 4 times</text>
+  <path d="M186,126 H834" stroke="#9AA3AF" stroke-width="1.5" fill="none"/>
+  <g stroke="#9AA3AF" stroke-width="1.5" stroke-dasharray="4 4">
+    <path d="M186,126 V194"/>
+    <path d="M402,126 V194"/>
+    <path d="M618,126 V194"/>
+    <path d="M834,126 V194"/>
+  </g>
+
+  <text x="78" y="170" text-anchor="middle" font-size="13" fill="#5B6472">Empty memory</text>
+  <rect x="40" y="182" width="76" height="96" rx="10" fill="#F6F7F9" stroke="#9AA3AF" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="78" y="236" text-anchor="middle" font-size="16" fill="#9AA3AF">empty</text>
+
+  <g clip-path="url(#c1)">
+    <rect x="256" y="182" width="76" height="96" fill="#4C78A8"/>
+  </g>
+  <rect x="256" y="182" width="76" height="96" rx="10" fill="none" stroke="#3D4451" stroke-width="1.5"/>
+  <text x="294" y="235" text-anchor="middle" font-size="14" fill="#FFFFFF">I</text>
+
+  <g clip-path="url(#c2)">
+    <rect x="472" y="182" width="76" height="48" fill="#F58518"/>
+    <rect x="472" y="230" width="76" height="48" fill="#4C78A8"/>
+  </g>
+  <rect x="472" y="182" width="76" height="96" rx="10" fill="none" stroke="#3D4451" stroke-width="1.5"/>
+  <text x="510" y="211" text-anchor="middle" font-size="14" fill="#FFFFFF">like</text>
+  <text x="510" y="259" text-anchor="middle" font-size="14" fill="#FFFFFF">I</text>
+
+  <g clip-path="url(#c3)">
+    <rect x="688" y="182" width="76" height="48" fill="#54A24B"/>
+    <rect x="688" y="230" width="76" height="24" fill="#F58518"/>
+    <rect x="688" y="254" width="76" height="24" fill="#4C78A8"/>
+  </g>
+  <rect x="688" y="182" width="76" height="96" rx="10" fill="none" stroke="#3D4451" stroke-width="1.5"/>
+  <text x="726" y="211" text-anchor="middle" font-size="14" fill="#FFFFFF">eating</text>
+  <text x="726" y="246" text-anchor="middle" font-size="12" fill="#FFFFFF">like</text>
+  <text x="726" y="270" text-anchor="middle" font-size="12" fill="#FFFFFF">I</text>
+
+  <text x="942" y="170" text-anchor="middle" font-size="13" font-weight="700" fill="#1F2733">Sentence meaning</text>
+  <g clip-path="url(#c4)">
+    <rect x="904" y="182" width="76" height="48" fill="#E45756"/>
+    <rect x="904" y="230" width="76" height="24" fill="#54A24B"/>
+    <rect x="904" y="254" width="76" height="12" fill="#F58518"/>
+    <rect x="904" y="266" width="76" height="12" fill="#4C78A8"/>
+  </g>
+  <rect x="904" y="182" width="76" height="96" rx="10" fill="none" stroke="#3D4451" stroke-width="1.5"/>
+  <text x="942" y="211" text-anchor="middle" font-size="14" fill="#FFFFFF">apples</text>
+  <text x="942" y="246" text-anchor="middle" font-size="12" fill="#FFFFFF">eating</text>
+
+  <g font-size="12" fill="#5B6472" text-anchor="middle">
+    <text x="294" y="298">memory</text>
+    <text x="510" y="298">memory</text>
+    <text x="726" y="298">memory</text>
+    <text x="942" y="300">earlier words</text>
+    <text x="942" y="318">leave less trace</text>
+  </g>
+
+  <g>
+    <rect x="144" y="198" width="84" height="64" rx="10" fill="#3D4451"/>
+    <rect x="360" y="198" width="84" height="64" rx="10" fill="#3D4451"/>
+    <rect x="576" y="198" width="84" height="64" rx="10" fill="#3D4451"/>
+    <rect x="792" y="198" width="84" height="64" rx="10" fill="#3D4451"/>
+  </g>
+  <g font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">
+    <text x="186" y="236">RNN</text>
+    <text x="402" y="236">RNN</text>
+    <text x="618" y="236">RNN</text>
+    <text x="834" y="236">RNN</text>
+  </g>
+
+  <g stroke="#5B6472" stroke-width="2" marker-end="url(#arr)">
+    <path d="M120,230 H141"/>
+    <path d="M232,230 H253"/>
+    <path d="M336,230 H357"/>
+    <path d="M448,230 H469"/>
+    <path d="M552,230 H573"/>
+    <path d="M664,230 H685"/>
+    <path d="M768,230 H789"/>
+    <path d="M880,230 H901"/>
+  </g>
+
+  <g>
+    <rect x="144" y="340" width="84" height="46" rx="8" fill="#4C78A8"/>
+    <rect x="360" y="340" width="84" height="46" rx="8" fill="#F58518"/>
+    <rect x="576" y="340" width="84" height="46" rx="8" fill="#54A24B"/>
+    <rect x="792" y="340" width="84" height="46" rx="8" fill="#E45756"/>
+  </g>
+  <g font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">
+    <text x="186" y="369">I</text>
+    <text x="402" y="369">like</text>
+    <text x="618" y="369">eating</text>
+    <text x="834" y="369">apples</text>
+  </g>
+
+  <g stroke="#5B6472" stroke-width="2" marker-end="url(#arr)">
+    <path d="M186,336 V266"/>
+    <path d="M402,336 V266"/>
+    <path d="M618,336 V266"/>
+    <path d="M834,336 V266"/>
+  </g>
+  <text x="56" y="369" text-anchor="middle" font-size="13" fill="#5B6472">Input word</text>
+
+  <path d="M144,420 H876" stroke="#9AA3AF" stroke-width="2" marker-end="url(#arrLight)"/>
+  <text x="510" y="450" text-anchor="middle" font-size="14" fill="#5B6472">Reading direction: one word at a time, strictly in order</text>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 766" width="1800" height="766" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif">
+  <defs>
+    <pattern id="dots" width="36" height="36" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#2A3442"/></pattern>
+  </defs>
+  <rect width="1800" height="766" fill="#141B24"/>
+  <rect width="1800" height="766" fill="url(#dots)"/>
+
+  <!-- 左侧文字 -->
+  <rect x="110" y="150" width="72" height="8" fill="#E45756"/>
+  <text x="110" y="216" font-size="34" fill="#9AA3AF" letter-spacing="6">AI 研究所 · 03</text>
+  <text x="106" y="350" font-size="68" font-weight="700" fill="#FFFFFF">OpenAI Chat Completions</text>
+  <text x="106" y="466" font-size="78" font-weight="700" fill="#FFFFFF">事实上的行业标准</text>
+  <text x="110" y="560" font-size="32" fill="#9AA3AF">请求、响应、工具调用、流式输出</text>
+
+  <!-- 右侧图形：一次请求与一次响应 -->
+  <g font-family="Consolas,'Cascadia Mono','Courier New',monospace">
+    <!-- 请求 -->
+    <rect x="1090" y="130" width="620" height="290" rx="16" fill="#141B24" stroke="#FFFFFF" stroke-width="3"/>
+    <rect x="1118" y="158" width="96" height="42" rx="21" fill="#E45756"/>
+    <text x="1166" y="188" font-size="24" font-weight="700" fill="#FFFFFF" text-anchor="middle">POST</text>
+    <text x="1232" y="189" font-size="27" fill="#FFFFFF">/v1/chat/completions</text>
+    <line x1="1090" y1="226" x2="1710" y2="226" stroke="#3A4656" stroke-width="2"/>
+    <text x="1118" y="270" font-size="24" fill="#9AA3AF">messages</text>
+    <g fill="none" stroke="#9AA3AF" stroke-width="2">
+      <rect x="1118" y="290" width="130" height="44" rx="8"/>
+      <rect x="1118" y="348" width="130" height="44" rx="8"/>
+    </g>
+    <g font-size="24" fill="#FFFFFF" text-anchor="middle">
+      <text x="1183" y="320">system</text><text x="1183" y="378">user</text>
+    </g>
+    <g fill="#3A4656">
+      <rect x="1268" y="304" width="400" height="16" rx="8"/>
+      <rect x="1268" y="362" width="280" height="16" rx="8"/>
+    </g>
+
+    <!-- 箭头 -->
+    <path d="M1400 432 V482" stroke="#FFFFFF" stroke-width="3" fill="none"/>
+    <path d="M1388 472 L1400 490 L1412 472 Z" fill="#FFFFFF"/>
+
+    <!-- 响应 -->
+    <rect x="1090" y="502" width="620" height="140" rx="16" fill="#141B24" stroke="#FFFFFF" stroke-width="3"/>
+    <text x="1118" y="546" font-size="24" fill="#9AA3AF">choices[0].message</text>
+    <rect x="1118" y="566" width="150" height="44" rx="8" fill="none" stroke="#9AA3AF" stroke-width="2"/>
+    <text x="1193" y="596" font-size="24" fill="#FFFFFF" text-anchor="middle">assistant</text>
+    <rect x="1288" y="580" width="250" height="16" rx="8" fill="#3A4656"/>
+    <rect x="1574" y="566" width="108" height="44" rx="22" fill="#E45756"/>
+    <text x="1628" y="596" font-size="24" font-weight="700" fill="#FFFFFF" text-anchor="middle">stop</text>
+  </g>
+</svg>

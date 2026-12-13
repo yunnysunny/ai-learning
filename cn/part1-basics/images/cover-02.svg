@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 766" width="1800" height="766" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif">
+  <defs>
+    <pattern id="dots" width="36" height="36" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#2A3442"/></pattern>
+  </defs>
+  <rect width="1800" height="766" fill="#141B24"/>
+  <rect width="1800" height="766" fill="url(#dots)"/>
+
+  <!-- 左侧文字 -->
+  <rect x="110" y="150" width="72" height="8" fill="#E45756"/>
+  <text x="110" y="216" font-size="34" fill="#9AA3AF" letter-spacing="6">AI 研究所 · 02</text>
+  <text x="106" y="356" font-size="78" font-weight="700" fill="#FFFFFF">使用大模型前</text>
+  <text x="106" y="470" font-size="78" font-weight="700" fill="#FFFFFF">必须懂的核心概念</text>
+  <text x="110" y="560" font-size="32" fill="#9AA3AF">token、上下文窗口、temperature、流式输出</text>
+
+  <!-- 右侧图形：一句话被切成 token -->
+  <text x="1100" y="232" font-size="26" fill="#9AA3AF">Hello, world!</text>
+  <g fill="#141B24" stroke="#FFFFFF" stroke-width="3">
+    <rect x="1100" y="252" width="150" height="76" rx="12"/>
+    <rect x="1264" y="252" width="60" height="76" rx="12"/>
+    <rect x="1338" y="252" width="160" height="76" rx="12"/>
+    <rect x="1512" y="252" width="60" height="76" rx="12"/>
+  </g>
+  <g font-size="36" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="Consolas,'Cascadia Mono','Courier New',monospace">
+    <text x="1175" y="303">Hello</text><text x="1294" y="303">,</text><text x="1418" y="303">world</text><text x="1542" y="303">!</text>
+  </g>
+
+  <text x="1100" y="426" font-size="26" fill="#9AA3AF">你好，世界！</text>
+  <g fill="#141B24" stroke="#FFFFFF" stroke-width="3">
+    <rect x="1100" y="446" width="150" height="76" rx="12"/>
+    <rect x="1264" y="446" width="60" height="76" rx="12"/>
+    <rect x="1338" y="446" width="160" height="76" rx="12"/>
+    <rect x="1512" y="446" width="60" height="76" rx="12"/>
+  </g>
+  <g font-size="36" font-weight="700" fill="#FFFFFF" text-anchor="middle">
+    <text x="1175" y="497">你好</text><text x="1294" y="497">，</text><text x="1418" y="497">世界</text><text x="1542" y="497">！</text>
+  </g>
+
+  <g>
+    <rect x="1596" y="268" width="124" height="44" rx="22" fill="#E45756"/>
+    <rect x="1596" y="462" width="124" height="44" rx="22" fill="#E45756"/>
+  </g>
+  <g font-size="24" font-weight="700" fill="#FFFFFF" text-anchor="middle">
+    <text x="1658" y="298">4 token</text><text x="1658" y="492">4 token</text>
+  </g>
+</svg>

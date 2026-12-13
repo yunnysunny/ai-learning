@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="900" height="520" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif">
+  <defs>
+    <marker id="aG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5B6472"/></marker>
+  </defs>
+  <style>
+    .in   { fill: #EEF0F3; stroke: #C5CBD3; stroke-width: 1.2; }
+    .name { font-size: 15px; font-weight: 700; fill: #1F2733; }
+    .desc { font-size: 12px; fill: #5B6472; text-anchor: end; }
+    .side { font-size: 15px; font-weight: 700; fill: #1F2733; }
+    .note { font-size: 12px; fill: #5B6472; }
+  </style>
+
+  <rect x="1" y="1" width="898" height="518" rx="14" fill="#FFFFFF" stroke="#E3E6EA"/>
+  <text x="450" y="38" text-anchor="middle" font-size="18" font-weight="700" fill="#1F2733">上下文窗口里装的是什么</text>
+
+  <!-- 窗口外框 -->
+  <rect x="230" y="62" width="420" height="398" rx="12" fill="#FFFFFF" stroke="#1F2733" stroke-width="3"/>
+
+  <!-- 输入的各部分 -->
+  <rect x="242" y="74"  width="396" height="36" rx="6" class="in"/>
+  <rect x="242" y="114" width="396" height="46" rx="6" class="in"/>
+  <rect x="242" y="164" width="396" height="58" rx="6" class="in"/>
+  <rect x="242" y="226" width="396" height="76" rx="6" class="in"/>
+  <rect x="242" y="306" width="396" height="36" rx="6" class="in"/>
+  <rect x="242" y="346" width="396" height="36" rx="6" class="in"/>
+  <g class="name">
+    <text x="256" y="97">系统提示</text>
+    <text x="256" y="142">工具定义</text>
+    <text x="256" y="198">历史对话</text>
+    <text x="256" y="269">工具调用和工具结果</text>
+    <text x="256" y="329">图片、文档</text>
+    <text x="256" y="369">本轮的用户消息</text>
+  </g>
+  <g class="desc">
+    <text x="626" y="142">每个工具的名字、描述、参数 schema</text>
+    <text x="626" y="198">之前每一轮的 user 和 assistant 消息</text>
+    <text x="626" y="269">读到的文件、网页、查询结果</text>
+  </g>
+
+  <!-- 输入与输出的分界 -->
+  <path d="M242,392 H638" stroke="#9AA3AF" stroke-width="1.4" stroke-dasharray="5 4"/>
+
+  <!-- 输出 -->
+  <rect x="242" y="402" width="396" height="46" rx="6" fill="#FDECEC" stroke="#E45756" stroke-width="1.6"/>
+  <text x="256" y="430" font-size="15" font-weight="700" fill="#B93A3A">模型本轮的输出</text>
+  <text x="626" y="430" font-size="12" fill="#B93A3A" text-anchor="end">含推理模型的思考过程</text>
+
+  <!-- 右侧：输入 / 输出 -->
+  <path d="M664,74 H676 V382 H664" fill="none" stroke="#5B6472" stroke-width="1.6"/>
+  <text x="690" y="224" class="side">输入</text>
+  <text x="690" y="244" class="note">这次请求发过去的全部内容</text>
+  <path d="M664,402 H676 V448 H664" fill="none" stroke="#E45756" stroke-width="1.6"/>
+  <text x="690" y="422" font-size="15" font-weight="700" fill="#B93A3A">输出</text>
+  <text x="690" y="442" font-size="12" fill="#B93A3A">模型生成的内容</text>
+
+  <!-- 左侧：窗口上限 -->
+  <path d="M204,66 V456" stroke="#5B6472" stroke-width="1.6" marker-start="url(#aG)" marker-end="url(#aG)"/>
+  <text x="190" y="254" text-anchor="end" class="side">窗口上限</text>
+  <text x="190" y="274" text-anchor="end" class="note">例如 128K token</text>
+
+  <text x="450" y="494" text-anchor="middle" font-size="13" fill="#5B6472">输入和输出共用同一个上限：输入占得越多，留给输出的就越少</text>
+</svg>
