@@ -6,9 +6,9 @@
 
 它做的仍然是同一件事，但从地址的写法到字段的名字，几乎每一处都和前两家不一样：模型名写在地址里，模型的角色叫 `model`，消息由 parts 组成，字段名用驼峰写法。好在有了前面几篇的底子，这些差别大多一眼就能对上号。这一篇的写法也和前面一样，从一个请求开始，再依次看请求体、工具调用、结束原因、思考、缓存和流式。
 
-先交代一个背景。和 OpenAI 推出 Responses 一样，Google 也推出了新一代的接口，叫 Interactions，2026 年 6 月正式发布之后，官方文档已经把它作为新项目的推荐选择，generateContent 被称为旧接口，但仍然完整支持。我们还是讲 generateContent，理由和第 03 篇讲 Chat Completions 一样：现有的代码、SDK 和第三方工具绝大多数用的是它。Interactions 放在第九节简单介绍。
+先交代一个背景。和 OpenAI 推出 Responses 一样，Google 也推出了新一代的接口，叫 Interactions，2026 年 6 月正式发布之后，官方文档已经把它作为新项目的推荐选择，generateContent 被称为旧接口，但仍然完整支持。我们还是讲 generateContent，理由和第 03 篇讲 Chat Completions 一样：现有的代码、SDK 和第三方工具绝大多数用的是它。Interactions 放在 6.9 节简单介绍。
 
-## 一、发出第一个请求
+## 6.1 发出第一个请求
 
 还是那个问题，这次问 Gemini：
 
@@ -34,7 +34,7 @@ https://generativelanguage.googleapis.com/v1beta/models/{模型名}:generateCont
 ```
 **代码 6.1.2 generateContent 的地址结构**
 
-模型名后面跟着一个冒号，再跟着要执行的操作。普通调用的操作是 `generateContent`，流式调用换成 `streamGenerateContent`，第七节会看到。换模型就是换地址，这对统一层的设计有一点影响：别家只需要改请求体里的一个字段，这一家要重新拼地址。
+模型名后面跟着一个冒号，再跟着要执行的操作。普通调用的操作是 `generateContent`，流式调用换成 `streamGenerateContent`，6.7 节会看到。换模型就是换地址，这对统一层的设计有一点影响：别家只需要改请求体里的一个字段，这一家要重新拼地址。
 
 地址里的 `v1beta` 是接口的版本。第五篇说过 Anthropic 的 baseUrl 不带 `/v1`，这里正相反，baseUrl 要写到 `https://generativelanguage.googleapis.com/v1beta` 为止，漏掉这一段会得到 404。名字里虽然有 beta，官方文档的示例用的一直是它，新功能也都先出现在这个版本上。
 
@@ -70,13 +70,13 @@ https://generativelanguage.googleapis.com/v1beta/models/{模型名}:generateCont
 
 用量里有一处要留意。例子里的 `candidatesTokenCount` 是 8，`thoughtsTokenCount` 是 35，这两个数是分开的。前两家的输出 token 数里包含了思考，思考用了多少是其中的一项明细。这里的 `candidatesTokenCount` 只算回答本身，思考另外记在 `thoughtsTokenCount` 里，两项都按输出计费，所以实际的输出量要把它们加起来。把三家的用量换算成统一格式时，这是又一处要处理的地方。
 
-## 二、请求体里有什么
+## 6.2 请求体里有什么
 
-### 2.1 contents、parts 和角色
+### 6.2.1 contents、parts 和角色
 
 `contents` 相当于前两家的 `messages`，是一个数组，每个元素是一条消息。一条消息有 `role` 和 `parts` 两个字段。
 
-角色只有两种，`user` 和 `model`。模型的角色叫 `model`，前两家都叫 `assistant`，这是转换格式时最容易漏掉的一处，把 `assistant` 原样发过来会直接报错。这里同样没有 `tool` 角色，工具结果的归属第三节再说。
+角色只有两种，`user` 和 `model`。模型的角色叫 `model`，前两家都叫 `assistant`，这是转换格式时最容易漏掉的一处，把 `assistant` 原样发过来会直接报错。这里同样没有 `tool` 角色，工具结果的归属 6.3 节再说。
 
 `parts` 是一个数组，里面的每个元素是一个 part，作用和第五篇的内容块相同。区别在写法上。Anthropic 的内容块用 `type` 字段说明自己的类型，这里的 part 没有 `type`，靠里面出现了哪个字段来区分：
 
@@ -92,11 +92,11 @@ https://generativelanguage.googleapis.com/v1beta/models/{模型名}:generateCont
 
 这个接口没有简写的形式，哪怕只发一句话，也要老老实实写成 `"parts": [{ "text": "..." }]`。
 
-### 2.2 系统提示
+### 6.2.2 系统提示
 
 系统提示放在顶层的 `systemInstruction` 字段，这一点和 Anthropic 的思路一致，没有放进对话列表。写法上它是一个和消息同样结构的对象，里面是 `parts`，目前只支持文字。
 
-### 2.3 generationConfig
+### 6.2.3 generationConfig
 
 前两家的生成参数都直接写在请求体的顶层。这里多了一层，统一收在 `generationConfig` 对象里：
 
@@ -117,7 +117,7 @@ https://generativelanguage.googleapis.com/v1beta/models/{模型名}:generateCont
 
 抽样参数的情况和第五篇讲的很像。`temperature`、`topP`、`topK` 这三个字段还在，但在 Gemini 3.6 Flash 以及更新的模型上已经不起作用，传了会被直接忽略，文档还预告以后会改成返回 400 错误。三家里已经有两家在新模型上取消了这些参数，写多厂商代码时，稳妥的做法是默认不传，只在确定目标模型支持时才带上。
 
-## 三、工具调用
+## 6.3 工具调用
 
 流程还是那三步，先看带工具声明的请求：
 
@@ -179,7 +179,7 @@ https://generativelanguage.googleapis.com/v1beta/models/{模型名}:generateCont
 
 这里有两处和前两家不同。第一处是结束原因。前两家在模型要调用工具时有专门的结束原因，这里的 `finishReason` 仍然是 `STOP`，和正常说完没有区别。判断模型是不是要调用工具，只能去看 `parts` 里有没有 `functionCall`。这一点和第 04 篇的 Responses 相同。
 
-第二处是那个 `thoughtSignature`，它是思考签名，第五节会讲。现在只需要知道，把这个 part 放回对话时要连它一起带上。
+第二处是那个 `thoughtSignature`，它是思考签名，6.5 节会讲。现在只需要知道，把这个 part 放回对话时要连它一起带上。
 
 程序执行完工具后，带着结果发出第二次请求：
 
@@ -238,7 +238,7 @@ https://generativelanguage.googleapis.com/v1beta/models/{模型名}:generateCont
 
 `functionResponse` 有两个细节。它要带上函数的名字 `name`，前两家只凭编号就能对应上，这里名字是必填的。另外 `response` 必须是一个 JSON 对象，不能直接写一个字符串。工具返回的如果只是一段文字，要自己包一层，例子里包成了 `{ "result": "..." }`，里面的键名可以自己定。
 
-## 四、结束原因
+## 6.4 结束原因
 
 `finishReason` 的取值很多，常用的几个可以和前两家对上：
 
@@ -256,9 +256,9 @@ https://generativelanguage.googleapis.com/v1beta/models/{模型名}:generateCont
 
 还有一种情况要单独处理。如果问题出在输入上，比如提示词本身被安全策略拦截，响应里根本不会有 `candidates`，取而代之的是 `promptFeedback.blockReason`，说明输入为什么被拦。代码里如果想当然地去读 `candidates[0]`，就会在这里出错。
 
-## 五、思考
+## 6.5 思考
 
-### 5.1 参数
+### 6.5.1 参数
 
 思考的设置放在 `generationConfig` 的 `thinkingConfig` 里：
 
@@ -283,7 +283,7 @@ https://generativelanguage.googleapis.com/v1beta/models/{模型名}:generateCont
 
 `includeThoughts` 设为 `true`，表示希望拿到思考的摘要。
 
-### 5.2 思考摘要和思考签名
+### 6.5.2 思考摘要和思考签名
 
 开启 `includeThoughts` 之后，响应的 `parts` 里会多出带 `thought` 标记的 part：
 
@@ -346,7 +346,7 @@ https://generativelanguage.googleapis.com/v1beta/models/{模型名}:generateCont
 
 三家放在一起看，做法已经相当一致：思考的原文不给，摘要要主动打开才返回，另外附上一段加密或签名过的数据，要求调用方原样传回。这也就是第 08 篇设计统一消息结构时，必须给"看不懂但要原样保存"的数据留一个位置的原因。
 
-## 六、缓存
+## 6.6 缓存
 
 缓存有两种用法。
 
@@ -393,7 +393,7 @@ https://generativelanguage.googleapis.com/v1beta/models/{模型名}:generateCont
 
 对 agent 来说，隐式缓存已经够用，要做的事和第二篇讲的一样，把稳定的内容放在前面，保持前缀不变。
 
-## 七、流式响应
+## 6.7 流式响应
 
 流式调用要换一个地址，把操作从 `generateContent` 换成 `streamGenerateContent`，并在后面加上 `?alt=sse`，请求体不变：
 
@@ -419,7 +419,7 @@ data: {"candidates":[{"content":{"role":"model","parts":[{"text":"是巴黎。"}
 
 有两处细节和前两家不同。工具调用的参数在这里通常是整个送到的，一个事件里就是一个完整的 `functionCall`，不像前两家那样被切成字符串片段，也就省掉了拼接再解析的步骤。另外，文档没有提到流的末尾有 `[DONE]` 这样的结束标记，连接关闭就表示结束，判断是否正常完成还是要看最后一个事件里的 `finishReason`。
 
-## 八、出错的时候
+## 6.8 出错的时候
 
 错误响应的格式是 Google 各个云服务通用的那一种：
 
@@ -438,7 +438,7 @@ data: {"candidates":[{"content":{"role":"model","parts":[{"text":"是巴黎。"}
 
 留意上面这个例子，密钥无效时返回的是 400，前两家返回的是 401。按状态码来判断错误类型的代码，换厂商之后要重新核对一遍。重试的原则则是一样的，只对 429 和 5xx 这类暂时性的错误重试，400、403 这类错误重试多少次都是同样的结果。
 
-## 九、三家接口的对照
+## 6.9 三家接口的对照
 
 到这里三家的接口都看过了，把主要的差别放在一起：
 

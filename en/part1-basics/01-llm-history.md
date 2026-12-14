@@ -10,9 +10,9 @@ Let me first explain the **Transformer** in the title. It is a neural network ar
 
 This post covers five things in chronological order: the difficulties before the Transformer, the intuition behind attention, the GPT series and scaling laws, why ChatGPT can hold a conversation, and the landscape that followed.
 
-## 1. Before the Transformer: Why It Is Hard for a Machine to Read a Sentence
+## 1.1 Before the Transformer: Why It Is Hard for a Machine to Read a Sentence
 
-### 1.1 First, turn words into numbers
+### 1.1.1 First, turn words into numbers
 
 Computers can only do arithmetic, so the first step is to turn words into numbers. The simplest way is to give every word in the vocabulary an ID, but the IDs carry no meaning. If "cat" is 1023 and "dog" is 4711, nothing tells you that both are animals.
 
@@ -49,7 +49,7 @@ So matrix-matrix multiplication introduces no new operation. It puts a batch of 
 
 One more thing. Swapping the rows and columns of a matrix, so that what was horizontal becomes vertical, is called the **transpose**. It is written with a superscript ᵀ, so the transpose of W is Wᵀ. This notation will also come up later.
 
-### 1.2 RNN: reading one word at a time
+### 1.1.2 RNN: reading one word at a time
 
 Once words have vectors, the next step is to understand a whole sentence. Around 2014 the mainstream approach was the **recurrent neural network** (RNN) and its improved version, the LSTM. It works much like a person reading word by word: read a word, update the "memory" in your head, then read the next word.
 
@@ -63,13 +63,13 @@ This structure has two serious flaws:
 
 In 2014 a patch appeared in machine translation: at each step of generating the translation, the model is allowed to "look back" at every position in the source sentence and decide where to focus at that moment. This was the early form of the **attention mechanism**. At the time it was only an add-on to the RNN.
 
-## 2. Attention Is All You Need
+## 1.2 Attention Is All You Need
 
 This section borrows the title of a paper, because that paper is simply too famous. In June 2017, eight researchers at Google published "Attention Is All You Need" and proposed the **Transformer** architecture. The title is the conclusion: drop the RNN, attention alone is enough.
 
 The paper was originally written for machine translation, but the architecture it proposed later became the foundation of almost every large model. Understanding its core, **self-attention**, is a key step in understanding large models. What follows is intuition only, with no derivations.
 
-### 2.1 Explaining it with an everyday question
+### 1.2.1 Explaining it with an everyday question
 
 Look at this question:
 
@@ -112,9 +112,9 @@ In the example above, the three tokens `France`, `capital` and `is` are three ve
 
 The benefit of turning them into a matrix is that we can use matrix multiplication to compute them as a batch. In Figure 5, L.Wq, L.Wk, L.Wv and the like are all matrices. This way the computation for one word does not have to wait for another, and a single matrix multiplication produces the scores between every pair of words.
 
-## 3. The GPT Series and Scaling Laws: Brute Force Works Wonders
+## 1.3 The GPT Series and Scaling Laws: Brute Force Works Wonders
 
-### 3.1 An extremely simple training objective
+### 1.3.1 An extremely simple training objective
 
 GPT's training objective is so simple that it is hard to believe: give the model the first half of a piece of text, have it guess what the next token is, and adjust the parameters when it guesses wrong. Take the enormous amount of text on the internet and do this fill-in-the-blank exercise over and over. This is called **pre-training**.
 
@@ -124,7 +124,7 @@ This objective directly explains what you see today:
 - What each step predicts is actually a probability distribution: the next word is "the" with 30% probability, "a" with 20%, and so on. Sampling from it introduces randomness. The `temperature` parameter controls how "bold" that sampling is.
 - What the model learns is "what kind of text looks plausible", not "what is true". When it does not know the answer, it still generates text that looks plausible. This is where **hallucination** comes from.
 
-### 3.2 From GPT-1 to GPT-3
+### 1.3.2 From GPT-1 to GPT-3
 
 - **GPT-1 (2018), about 117 million parameters.** Showed that "pre-train first, then fine-tune" works across many tasks.
 - **GPT-2 (2019), 1.5 billion parameters.** Could write long, coherent text. OpenAI released it in stages, citing concerns about misuse.
@@ -134,7 +134,7 @@ The ability GPT-3 brought has its own name: **in-context learning**. Write three
 
 For engineers this matters enormously: **the prompt became a programming interface**. Later, when we write system prompts and define tool descriptions for a model, we are making use of this very ability.
 
-### 3.3 Scaling laws
+### 1.3.3 Scaling laws
 
 In January 2020, OpenAI published research on **scaling laws**: a model's performance improves in a fairly smooth and predictable way as parameters, data and compute increase. In 2022, DeepMind's Chinchilla study revised the proportions, pointing out that many models had "too many parameters and too little data", and that the amount of data should grow in step with the number of parameters.
 
@@ -142,11 +142,11 @@ Scaling laws turned large models from research into engineering. Since the relat
 
 With scale came what is called **emergence**: some abilities are almost absent in small models and appear suddenly at a certain scale, such as multi-step arithmetic and step-by-step reasoning. The 2022 "chain-of-thought" research found that simply asking the model in the prompt to "think step by step" noticeably raises accuracy on complex problems. It should be said that later studies argued some of this "sudden appearance" is an illusion created by the evaluation metrics, and that the abilities actually grow smoothly. That debate continues, but there is no dispute that large models can do things small models cannot.
 
-## 4. The Landscape: A Hundred Flowers Bloom
+## 1.4 The Landscape: A Hundred Flowers Bloom
 
 After ChatGPT, the pace picked up sharply. Below are the threads most relevant to this series.
 
-### 4.1 The three closed-source leaders
+### 1.4.1 The three closed-source leaders
 
 - **OpenAI**: GPT-4 was released in March 2023 and added image input. In June 2023 came **function calling**, the first time a model could "request a function call" in a structured way. It is the main subject of Part 3. In 2024, GPT-4o put text, speech and images into one model, and o1, released in September of that year, opened the "reasoning model" line.
 - **Anthropic**: Founded by former OpenAI members, it released Claude in March 2023. It supported very long contexts early on and earned a strong reputation for coding and long documents. In November 2024 it released the **MCP protocol**, which separates tools from applications into independent services. It is the other main subject of Part 3. Claude Code, released later, made "an agent that works in the terminal" a popular product category.
@@ -154,7 +154,7 @@ After ChatGPT, the pace picked up sharply. Below are the threads most relevant t
 
 The three vendors' APIs take different shapes, which is what Part 2 compares in detail.
 
-### 4.2 Open source and open weights
+### 1.4.2 Open source and open weights
 
 - **Meta Llama**: LLaMA was released in February 2023, followed in July by Llama 2, which allowed commercial use and set the open-source community alight. A large number of fine-tuned models and tools for running models locally grew out of it.
 - **Mistral**: A French team that released Mistral 7B in September 2023. Mixtral, at the end of that year, brought the **mixture-of-experts** (MoE) architecture into the mainstream: the model has many parameters in total but activates only part of them each time, which lowers the cost of inference.
@@ -163,17 +163,17 @@ The three vendors' APIs take different shapes, which is what Part 2 compares in 
 
 Open weights matter to developers in a very practical way: the model can be downloaded and run locally, so data never leaves the internal network. At the same time, almost every local inference framework offers an "OpenAI-compatible" API. Part 2 looks at how compatible these really are.
 
-### 4.3 Chinese models
+### 1.4.3 Chinese models
 
 Besides Qwen and DeepSeek, the major players in China include Kimi (Moonshot AI), GLM (Zhipu), MiniMax and Doubao (ByteDance). Most of them offer an OpenAI-compatible API, some also offer an Anthropic-compatible one, and their prices are generally competitive. The examples in this series try to cover one or two Chinese models so that you can see the pitfalls of a real integration.
 
-### 4.4 Two new trends
+### 1.4.4 Two new trends
 
 **Reasoning models.** Starting with o1 and R1, models generate a "thinking process" before giving an answer. They are clearly stronger at math, coding and multi-step planning, at the cost of being slower and more expensive. At the API level, the thinking content and the final answer are returned separately, and the field names differ between vendors. This is covered in Part 2.
 
 **Agents.** Once a model can call tools reliably, the natural next step is to let it loop on its own: think one step, call a tool, look at the result, think about the next step, and keep going until the job is done. 2025 is often called "the year of the agent", with coding agents, browser agents and all kinds of automation assistants appearing in large numbers. This is exactly what Parts 4 and 5 of this series build by hand.
 
-### 4.5 A timeline
+### 1.4.5 A timeline
 
 - **2013**: word2vec word vectors
 - **2017**: Transformer
