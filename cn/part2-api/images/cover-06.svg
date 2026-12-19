@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 766" width="1800" height="766" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif">
+  <defs>
+    <pattern id="dots" width="36" height="36" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#2A3442"/></pattern>
+  </defs>
+  <rect width="1800" height="766" fill="#141B24"/>
+  <rect width="1800" height="766" fill="url(#dots)"/>
+
+  <!-- 左侧文字 -->
+  <rect x="110" y="150" width="72" height="8" fill="#E45756"/>
+  <text x="110" y="216" font-size="34" fill="#9AA3AF" letter-spacing="6">AI 研究所 · 06</text>
+  <text x="106" y="350" font-size="72" font-weight="700" fill="#FFFFFF">Gemini generateContent</text>
+  <text x="106" y="466" font-size="78" font-weight="700" fill="#FFFFFF">第三套写法</text>
+  <text x="110" y="560" font-size="32" fill="#9AA3AF">parts、model 角色、思考签名、隐式缓存</text>
+
+  <!-- 右侧图形：输入与输出条目列表 -->
+  <g font-family="Consolas,'Cascadia Mono','Courier New',monospace">
+    <!-- 请求 -->
+    <rect x="1090" y="110" width="620" height="230" rx="16" fill="#141B24" stroke="#FFFFFF" stroke-width="3"/>
+    <rect x="1118" y="138" width="96" height="42" rx="21" fill="#E45756"/>
+    <text x="1166" y="168" font-size="24" font-weight="700" fill="#FFFFFF" text-anchor="middle">POST</text>
+    <text x="1232" y="169" font-size="27" fill="#FFFFFF">models/…:generateContent</text>
+    <line x1="1090" y1="206" x2="1710" y2="206" stroke="#3A4656" stroke-width="2"/>
+    <text x="1118" y="248" font-size="24" fill="#9AA3AF">systemInstruction</text>
+    <rect x="1384" y="234" width="286" height="16" rx="8" fill="#3A4656"/>
+    <text x="1118" y="298" font-size="24" fill="#9AA3AF">contents</text>
+    <rect x="1384" y="284" width="200" height="16" rx="8" fill="#3A4656"/>
+
+    <!-- 箭头 -->
+    <path d="M1400 352 V402" stroke="#FFFFFF" stroke-width="3" fill="none"/>
+    <path d="M1388 392 L1400 410 L1412 392 Z" fill="#FFFFFF"/>
+
+    <!-- 响应：条目列表 -->
+    <rect x="1090" y="422" width="620" height="250" rx="16" fill="#141B24" stroke="#FFFFFF" stroke-width="3"/>
+    <text x="1118" y="466" font-size="24" fill="#9AA3AF">parts</text>
+    <rect x="1556" y="440" width="126" height="40" rx="20" fill="#E45756"/>
+    <text x="1619" y="468" font-size="21" font-weight="700" fill="#FFFFFF" text-anchor="middle">STOP</text>
+    <g fill="none" stroke="#9AA3AF" stroke-width="2">
+      <rect x="1118" y="494" width="200" height="44" rx="8" stroke-dasharray="7 6"/>
+      <rect x="1118" y="552" width="200" height="44" rx="8"/>
+      <rect x="1118" y="610" width="200" height="44" rx="8"/>
+    </g>
+    <g font-size="23" fill="#FFFFFF" text-anchor="middle">
+      <text x="1218" y="524">thought</text>
+      <text x="1218" y="582">functionCall</text>
+      <text x="1218" y="640">text</text>
+    </g>
+    <g fill="#3A4656">
+      <rect x="1338" y="508" width="300" height="16" rx="8"/>
+      <rect x="1338" y="566" width="120" height="16" rx="8"/>
+      <rect x="1338" y="624" width="260" height="16" rx="8"/>
+    </g>
+    <!-- 签名 -->
+    <rect x="1478" y="558" width="200" height="32" rx="6" fill="none" stroke="#E45756" stroke-width="2"/>
+    <text x="1578" y="581" font-size="20" fill="#E45756" text-anchor="middle">thoughtSignature</text>
+  </g>
+</svg>
